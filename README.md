@@ -56,8 +56,8 @@ Steps for Claude, ChatGPT, Grok, Cursor and Claude Code are on [buzzmark.ai/ai-a
 The [Buzzmark CLI](https://www.npmjs.com/package/buzzmark) runs every tool as a command, for agents and scripts that work in a shell. Put a personal API key from the AI apps page in `BUZZMARK_API_KEY`, then:
 
 ```bash
-npx buzzmark list-social-sets
-npx buzzmark tools
+npx -y buzzmark@0.1.3 list-social-sets
+npx -y buzzmark@0.1.3 tools
 ```
 
 Answers are JSON. Details: [docs.buzzmark.ai/ai-apps/cli](https://docs.buzzmark.ai/ai-apps/cli).
@@ -87,7 +87,8 @@ gemini extensions install https://github.com/piiklabs/buzzmark-mcp
 Start Gemini CLI and run `/mcp auth buzzmark`: your browser opens a Buzzmark page, sign in and allow it. Then ask: "What social accounts do I have in Buzzmark?"
 
 - Every tool call goes to Buzzmark's hosted server at `buzzmark.ai` and acts on the account you sign in to. Gemini CLI keeps the sign-in under `~/.gemini`. There is no key in the extension.
-- Nothing posts right away. Scheduled posts stay on your Buzzmark calendar, where you can change or remove them before they go out.
+- No post goes out right away. Scheduled posts stay on your Buzzmark calendar, where you can change or remove them before they go out.
+- Your comments, DMs and Google reviews are closed to it until you switch on Inbox as you allow it. A reply then goes out at once, so it asks for your yes to each one.
 - No code, binaries or telemetry in the extension.
 
 ## Install in Hermes Agent
@@ -105,7 +106,8 @@ What the plugin does on your machine:
 - Every tool call goes to Buzzmark's hosted server at `buzzmark.ai` and acts on the Buzzmark account you sign in to. The tools come from that server, so they can change without a new version of this package.
 - Sign-in runs `mcp-remote@0.1.49` through `npx` (Node.js and npm required). It opens your browser and a local callback port the first time, and keeps the sign-in under `~/.mcp-auth`. There is no key in the package or in Hermes's config.
 - The package marks the server `untrusted`, so Hermes asks before every tool that isn't read-only (saving a draft, scheduling, making a picture) and refuses those in unattended runs. Writing posts and making pictures use your plan's monthly Buzz and pictures.
-- Nothing posts right away. Scheduled posts stay on your Buzzmark calendar, where you can change or remove them before they go out.
+- No post goes out right away. Scheduled posts stay on your Buzzmark calendar, where you can change or remove them before they go out.
+- Your comments, DMs and Google reviews are closed to it until you switch on Inbox as you allow it. A reply then goes out at once, so it asks for your yes to each one.
 - No code, binaries, telemetry or self-updater in the package.
 
 On a machine without a browser, skip the plugin and add the server to Hermes's `config.yaml` with a personal API key from the AI apps page in Buzzmark, kept in `~/.hermes/.env` as `BUZZMARK_API_KEY`:

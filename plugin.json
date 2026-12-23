@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "buzzmark",
-  "version": "1.2.0",
-  "description": "Write, plan and schedule social media posts in your business's own voice for Instagram, LinkedIn, Facebook, X, Threads and TikTok. Nothing posts right away: drafts and scheduled posts stay on your Buzzmark calendar.",
+  "version": "1.3.0",
+  "description": "Write, plan and schedule social media posts in your business's own voice for Instagram, LinkedIn, Facebook, X, Threads and TikTok. Posts never go out right away: drafts and scheduled posts stay on your Buzzmark calendar. With Inbox switched on, it answers comments, DMs and Google reviews when you say yes to each reply.",
   "author": {
     "name": "Piik Labs AB",
     "url": "https://buzzmark.ai"
